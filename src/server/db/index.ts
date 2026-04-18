@@ -2,6 +2,12 @@ import { drizzle } from "drizzle-orm/node-postgres";
 import { Pool } from "pg";
 import * as schema from "./schema";
 
+
+/**
+ * Configures a singleton Drizzle ORM instance with a PostgreSQL connection pool, 
+ * preventing multiple active connections during development hot-reloads.
+ */
+
 const connectionString = process.env.DATABASE_URL;
 if (!connectionString) {
   throw new Error("DATABASE_URL is not set");
